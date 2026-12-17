@@ -12,14 +12,52 @@
   --color-muted: #cbc6dc;
   --color-dim: #a6a0bb;
   --color-violet: #c4a4ff;
-  --animate-enter: enter 650ms cubic-bezier(.2,.75,.2,1) both;
+  --animate-enter: enter 700ms cubic-bezier(.18,.72,.24,1) both;
   --animate-orbit: orbit 28s linear infinite;
+  --animate-reflection: reflection 2100ms ease-out 130ms both;
+  --animate-grid-drift: grid-drift 14s linear infinite;
+  --animate-signal: signal 7s linear infinite;
+  --animate-wave: wave 8s ease-in-out infinite alternate;
+  --animate-glint: glint 3.5s ease-in-out infinite alternate;
+  --animate-draw: draw 850ms cubic-bezier(.18,.72,.24,1) both;
+  --animate-stat-rise: stat-rise 640ms cubic-bezier(.18,.72,.24,1) both;
+  --animate-photo-sweep: photo-sweep 5.5s ease-in-out infinite;
   @keyframes enter {
-    from { opacity: 0; transform: translateY(13px); }
+    from { opacity: 0; transform: translateY(19px); }
     to { opacity: 1; transform: translateY(0); }
   }
   @keyframes orbit {
     to { rotate: 360deg; }
+  }
+  @keyframes reflection {
+    from { background-position: 100% 50%; }
+    to { background-position: 0% 50%; }
+  }
+  @keyframes grid-drift {
+    to { background-position: 32px 32px; }
+  }
+  @keyframes signal {
+    to { stroke-dashoffset: -100; }
+  }
+  @keyframes wave {
+    from { translate: 0 -10px; }
+    to { translate: 0 14px; }
+  }
+  @keyframes glint {
+    from { opacity: .25; }
+    to { opacity: 1; }
+  }
+  @keyframes draw {
+    from { scale: 0 1; }
+    to { scale: 1 1; }
+  }
+  @keyframes stat-rise {
+    from { translate: 0 105%; }
+    to { translate: 0 0; }
+  }
+  @keyframes photo-sweep {
+    0%, 16% { transform: translateX(-102%); }
+    48%, 100% { transform: translateX(102%); }
   }
 }
 
@@ -39,14 +77,18 @@
     cursor: pointer;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
+  :where([data-motion='off'], [data-motion='off'] *) {
+    &, &::before, &::after {
+      animation: none !important;
+      transition: none !important;
       scroll-behavior: auto !important;
-      transition-duration: 0.01ms !important;
     }
+  }
+  :where([data-motion='off']) .animate-photo-sweep {
+    opacity: 0;
+  }
+  :where([data-motion='off']) :where(button, img, div) {
+    translate: none !important;
+    scale: none !important;
   }
 }
