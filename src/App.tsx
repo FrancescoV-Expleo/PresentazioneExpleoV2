@@ -23,14 +23,14 @@ function Icon({ name, size = 19 }: { name: keyof typeof icons; size?: number }) 
 
 const number = (i: number) => String(i).padStart(2, '0')
 
-const assets = import.meta.glob('/src/assets/**/*', {
+const assets = import.meta.glob('./assets/**/*', {
   eager: true,
   query: '?url',
   import: 'default'
 }) as Record<string, string>;
 
 const asset = (name: string) => {
-  const path = `/src/assets/${name}`;
+  const path = `./assets/${name}`;
   const result = assets[path];
 
   if (!result) {
