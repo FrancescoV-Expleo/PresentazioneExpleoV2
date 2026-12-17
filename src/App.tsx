@@ -134,7 +134,7 @@ function Cover({ next }: { next: () => void }) {
     <div className="relative max-w-lg">
       <Reveal><div className="mb-7 flex items-center gap-3 font-mono text-xs font-semibold tracking-[.2em] text-violet"><span className="h-px w-7 bg-violet" /> PRESENTAZIONE AZIENDALE</div></Reveal>
       <Reveal delay={90}><h1 id="slide-title" tabIndex={-1} className="text-[clamp(4.2rem,8.25vw,9.5rem)] font-semibold leading-[.89] tracking-[-.075em] text-[#f8f6ff]"><span className={reflective}>Expleo</span><br/><span className="bg-linear-to-r from-[#e6d1ff] to-[#ad83ff] bg-clip-text text-transparent">Italia.</span></h1></Reveal>
-      <Reveal delay={210}><p className="mt-7 max-w-xs text-base leading-relaxed text-[#d1cee2] sm:text-lg">Intelligenza artificiale, dati<br className="hidden sm:block"/> e innovazione tecnologica.</p></Reveal>
+      <Reveal delay={210}><p className="mt-7 max-w-xs text-base leading-relaxed text-white sm:text-lg">Intelligenza artificiale, dati<br className="hidden sm:block"/> e innovazione tecnologica.</p></Reveal>
       <Reveal delay={320} className="mt-9"><button onClick={next} className={`${primary} min-h-12 gap-4 px-5 shadow-[0_6px_32px_#a977ff33]`}>Inizia la presentazione <Icon name="right" size={17}/></button></Reveal>
     </div>
     <div aria-hidden="true" className="pointer-events-none absolute right-6 bottom-7 hidden items-center gap-2 font-mono text-xs tracking-[.17em] text-[#dfcfff] sm:flex"><span className="size-1.5 rounded-full bg-violet shadow-[0_0_12px_#b482ff]"/> EXPLEO ITALIA <span className="text-violet">/</span> 01</div>
