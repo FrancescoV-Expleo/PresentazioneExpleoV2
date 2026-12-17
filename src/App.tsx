@@ -29,12 +29,18 @@ const assets = import.meta.glob('/src/assets/**/*', {
   import: 'default'
 }) as Record<string, string>;
 
-console.log('ASSETS CARICATI:', assets);
-
 const asset = (name: string) => {
-  const path = `/src/assets/${name}.webp`;
-  return assets[path] ?? '';
+  const path = `/src/assets/${name}`;
+  const result = assets[path];
+
+  if (!result) {
+    console.error(`Immagine non trovata: ${path}`);
+    return '';
+  }
+
+  return result;
 };
+
 
 const easeButton = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 text-sm font-semibold transition-colors'
 const secondary = `${easeButton} border border-line bg-panel text-ink hover:border-violet/60 hover:bg-raised`
