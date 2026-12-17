@@ -22,7 +22,16 @@ function Icon({ name, size = 19 }: { name: keyof typeof icons; size?: number }) 
 }
 
 const number = (i: number) => String(i).padStart(2, '0')
-const asset = (name: string) => `${import.meta.env.BASE_URL}expleo/${name}`
+
+const assets = import.meta.glob('/src/assets/*', {
+  eager: true,
+  query: '?url',
+  import: 'default'
+});
+
+const asset = (name: string) => assets[`/src/assets/${name}`] as string;
+
+
 const easeButton = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 text-sm font-semibold transition-colors'
 const secondary = `${easeButton} border border-line bg-panel text-ink hover:border-violet/60 hover:bg-raised`
 const primary = `${easeButton} bg-violet text-[#120a25] hover:bg-[#d3bbff]`
@@ -108,7 +117,7 @@ function DataSlide() {
   const [open, setOpen] = useState(0)
   const [title, intro, detail, tags] = categories[open]
   return <>
-    <Header index={4} intro="52 Categorie · Un unico ecosistema.">Ogni tipologia di dato.<br/><span className="text-violet">Pensata per fare la differenza.</span></Header>
+    <Header index={4} intro="1762 Banche dati · 52 Categorie · Un unico ecosistema.">Ogni tipologia di dato.<br/><span className="text-violet">Pensata per fare la differenza.</span></Header>
     <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.24fr)]">
       <Reveal delay={100} className="grid content-start gap-1.5"><div role="group" aria-label="Categorie di dati" className="contents">{categories.map(([name], i) =>
         <button type="button" key={name} onClick={() => setOpen(i)} aria-pressed={i === open} aria-controls="dettaglio-banca" className={`flex min-h-11 items-center gap-3 rounded-lg border px-3 py-2 text-left text-sm font-medium transition-colors ${i === open ? 'border-violet/55 bg-[#2b2144] text-ink' : 'border-line bg-panel text-muted hover:bg-raised hover:text-ink'}`}><span className="font-mono text-xs text-violet">{number(i + 1)}</span><span className="flex-1">{name}</span><Icon name={i === open ? 'right' : 'plus'} size={15}/></button>)}
