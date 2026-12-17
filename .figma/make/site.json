@@ -1,0 +1,10 @@
+{
+  "description": "An interactive enterprise presentation showcasing Expleo Italia’s services and public data sources, with animated slides and easy navigation for professional audiences.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
