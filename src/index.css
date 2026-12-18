@@ -4,14 +4,15 @@
 @theme {
   --font-sans: 'Space Grotesk', system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
-  --color-base: #0d0e17;
-  --color-panel: #191929;
-  --color-raised: #25243a;
-  --color-line: #353248;
-  --color-ink: #f6f3ff;
-  --color-muted: #cbc6dc;
-  --color-dim: #a6a0bb;
-  --color-violet: #c4a4ff;
+  --color-base: #f4f1eb;
+  --color-stage: #faf8f4;
+  --color-panel: #fff;
+  --color-raised: #f1ebfb;
+  --color-line: #dfd5eb;
+  --color-ink: #100b24;
+  --color-muted: #49415a;
+  --color-dim: #60556d;
+  --color-violet: #6846c7;
   --animate-enter: enter 700ms cubic-bezier(.18,.72,.24,1) both;
   --animate-orbit: orbit 28s linear infinite;
   --animate-reflection: reflection 2100ms ease-out 130ms both;
@@ -65,7 +66,19 @@
   html {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    color-scheme: light;
+  }
+
+  [data-theme='dark'] {
     color-scheme: dark;
+    --color-stage: #180f33;
+    --color-panel: #21163b;
+    --color-raised: #302151;
+    --color-line: #51416c;
+    --color-ink: #faf7ff;
+    --color-muted: #d8cde9;
+    --color-dim: #bfb1d2;
+    --color-violet: #bda6ff;
   }
 
   :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {

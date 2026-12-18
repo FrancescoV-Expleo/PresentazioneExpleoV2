@@ -1,16 +1,15 @@
 export const chapters = [
-  ['Copertina', 'Expleo Italia'],
+  ['Expleo Italia', 'Expleo Italia'],
   ['Profilo aziendale', 'Expleo in Italia'],
   ['Competenze', 'Dove siamo forti'],
   ['I pilastri', 'I pilastri che compongono le nostre soluzioni'],
   ['Banche dati', 'Ogni tipologia di dato. Pensata per fare la differenza.'],
   ['Evoluzione', 'La nostra evoluzione: da Consulenza IT a Piattaforme AI'],
-  ['Expleo AI', 'Expleo AI – Il sistema agentico per la gestione integrale dell’azienda'],
+  ['Athena Consilium', 'Athena Consilium'],
   ['Athena Legal', 'Athena Legal'],
-  ['Trasparenza PA', 'Abbiamo reso trasparenti 12.700 Portali della PA'],
+  ['Athena Locorum', 'Athena Locorum'],
   ['Agrivalor', 'Agrivalor'],
   ['Workint', 'Workint'],
-  ['Athena Locorum', 'Athena Locorum'],
 ] as const
 
 export const strengths = [
