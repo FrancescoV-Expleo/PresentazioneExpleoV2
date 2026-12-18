@@ -53,7 +53,7 @@ function ItalyMap() {
       </svg>
     </div>
     <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#38634c]/25 pt-2"><label htmlFor="agri-region" className="text-sm font-semibold">Regione · {themes[theme]}</label><select id="agri-region" value={region} onChange={e => setRegion(e.target.value)} className="min-h-11 max-w-full rounded-lg border border-line bg-transparent px-2 text-sm">{regions.map(([name]) => <option key={name}>{name}</option>)}</select></div>
-    <p className="text-sm text-muted">Colori illustrativi, non misurazioni reali. Geometrie: <a className="underline" href="https://github.com/openpolis/geojson-italy" target="_blank" rel="noreferrer">Openpolis</a>.</p>
+    <p className="text-sm text-muted">Colori illustrativi, non misurazioni reali.</p>
   </>
 }
 
